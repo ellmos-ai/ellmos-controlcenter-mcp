@@ -31,15 +31,15 @@ async function fixture(overrides: Record<string, unknown> = {}) {
     enabled: true,
     scope: {
       system_id: "ellmos-development-system",
-      instance_id: "ellmos-development-system@WORKSTATION-LG",
-      host_id: "WORKSTATION-LG"
+      instance_id: "ellmos-development-system@HOST-A",
+      host_id: "HOST-A"
     },
     registry_binding: {
       registry_content_hash: "a".repeat(64),
       source: "surface:controlcenter-mcp",
       record_id: "io.github.ellmos-ai/ellmos-controlcenter-mcp"
     },
-    signer_id: "signer:controlcenter-workstation-lg",
+    signer_id: "signer:controlcenter-host-a",
     private_key_path: "signer.pem",
     private_key_sha256: createHash("sha256").update(privatePem).digest("hex"),
     ttl_seconds: 120,
@@ -62,7 +62,7 @@ describe("actual-self receipt producer", () => {
     const { root, configPath, publicKey } = await fixture();
     const receipt = await produceActualSelfReceipt({
       configPath,
-      hostName: "WORKSTATION-LG",
+      hostName: "HOST-A",
       now: new Date("2026-08-01T08:00:00.000Z"),
       uuid: "00000000-0000-4000-8000-000000000001",
       packageRoot: root,
@@ -121,7 +121,7 @@ describe("actual-self receipt producer", () => {
     const { root, configPath } = await fixture();
     await expect(produceActualSelfReceipt({
       configPath,
-      hostName: "ASUS-GEI",
+      hostName: "HOST-B",
       packageRoot: root
     })).rejects.toThrow("does not match the native host");
   });
@@ -130,7 +130,7 @@ describe("actual-self receipt producer", () => {
     const { root, configPath } = await fixture({ private_key_sha256: "0".repeat(64) });
     await expect(produceActualSelfReceipt({
       configPath,
-      hostName: "WORKSTATION-LG",
+      hostName: "HOST-A",
       packageRoot: root
     })).rejects.toThrow("does not match the configured SHA-256 pin");
   });
@@ -139,7 +139,7 @@ describe("actual-self receipt producer", () => {
     const { root, configPath } = await fixture();
     await expect(produceActualSelfReceipt({
       configPath,
-      hostName: "WORKSTATION-LG",
+      hostName: "HOST-A",
       packageRoot: root,
       probe: async () => ({
         source: "local-repository",
