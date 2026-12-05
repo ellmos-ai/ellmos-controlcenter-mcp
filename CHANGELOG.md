@@ -4,6 +4,8 @@
 
 ### Discoverability, Terminal Workflow SVG, Policy P-022 & Public Attribution Parity (Pfad B) (2026-11-26)
 
+- **Security Reporting Channel (review of #25):**
+  `SECURITY.md`, `CONTRIBUTING.md` and both READMEs no longer list mailboxes that cannot receive mail. Reports go through GitHub Private Vulnerability Reporting when enabled, otherwise through a detail-free `Security contact request` issue; the 48h/5d/30d values are worded as best-effort targets, not as a binding SLA.
 - **Terminal, Gateway & Governance Workflow SVG (`assets/terminal-workflow.svg`):**
   Added a dark-mode vector workflow preview illustrating npm installation, profile/bundle resolution, policy-gated `controlcenter_invoke` ephemeral dispatch with secret scrubbing and audit logging, and fail-closed host lock checks without host-local path leakage (embedded in Section 05 of `README.md` and `README_de.md` while preserving `assets/controlcenter-logo.jpg` and `assets/controlcenter-dashboard-preview.svg`).
 - **Policy P-022 Skill & Documentation Parity (`SKILL.md`, `README.md`, `README_de.md`, `llms.txt`):**

@@ -42,13 +42,12 @@ Since version 0.5.0, ControlCenter includes a policy-gated gateway (`controlcent
 
 ### Reporting a Vulnerability
 
-If you discover a security vulnerability, please report it privately via email (primary channel) or GitHub **[Security Advisories](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories)** when private reporting is enabled:
-- **Umbrella Security Contact:** [security@open-bricks.org](mailto:security@open-bricks.org)
-- **Security Contact:** [security@ellmos.ai](mailto:security@ellmos.ai)
-- **Maintainer:** [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
-- **Maintainer:** [lukas@open-bricks.org](mailto:lukas@open-bricks.org)
+Never put vulnerability details, proof-of-concept code, or affected paths into a public issue, pull request, or discussion.
 
-We acknowledge receipt of vulnerability reports within 48 hours, provide a preliminary triage assessment within 5 business days, and commit to remediating confirmed vulnerabilities within 30 calendar days (`INV-SLA-10`).
+- **Preferred channel:** GitHub **[Security Advisories](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories)** / Private Vulnerability Reporting via [https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories/new](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories/new). The form only works while private reporting is enabled for the repository.
+- **Fallback:** If the form is unavailable, open a public issue titled `Security contact request` **without any details**. A maintainer then arranges a private channel with you.
+
+The following are best-effort targets of a volunteer-maintained project, not a contractual guarantee (`INV-SLA-10`): acknowledgment of a report within 48 hours, a preliminary triage assessment within 5 business days, and remediation of confirmed vulnerabilities within 30 calendar days.
 
 ### Supported Versions
 
@@ -57,7 +56,7 @@ We acknowledge receipt of vulnerability reports within 48 hours, provide a preli
 | 0.7.x | :white_check_mark: Supported | Active release branch |
 | < 0.7.0 | :x: Unsupported | Deprecated alpha releases |
 
-- **Public Issue Tracker (Non-Sensitive Only):** [GitHub Issues](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/issues)
+- **Public Issue Tracker (non-sensitive questions and detail-free contact requests only):** [GitHub Issues](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/issues)
 
 ---
 
@@ -94,13 +93,12 @@ Seit Version 0.5.0 verfügt ControlCenter über ein richtliniengesteuertes Gatew
 
 ### Meldung von Sicherheitslücken
 
-Sicherheitsrelevante Schwachstellen melden Sie bitte vertraulich per E-Mail (primärer Meldeweg) oder über GitHub **[Security Advisories](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories)**, sofern Private Vulnerability Reporting aktiviert ist:
-- **Sicherheitskontakt (Dachorganisation):** [security@open-bricks.org](mailto:security@open-bricks.org)
-- **Sicherheitskontakt:** [security@ellmos.ai](mailto:security@ellmos.ai)
-- **Maintainer:** [support@lukasgeiger.com](mailto:support@lukasgeiger.com)
-- **Maintainer:** [lukas@open-bricks.org](mailto:lukas@open-bricks.org)
+Schreiben Sie niemals Details, Proof-of-Concept-Code oder betroffene Pfade in ein öffentliches Issue, einen Pull Request oder eine Diskussion.
 
-Wir bestätigen den Eingang von Meldungen innerhalb von 48 Stunden, liefern innerhalb von 5 Werktagen eine vorläufige Triage-Einschätzung und verpflichten uns, bestätigte Sicherheitslücken innerhalb von 30 Kalendertagen zu beheben (`INV-SLA-10`).
+- **Bevorzugter Weg:** GitHub **[Security Advisories](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories)** / Private Vulnerability Reporting über [https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories/new](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories/new). Das Formular funktioniert nur, solange private Meldungen für das Repository aktiviert sind.
+- **Ausweichweg:** Ist das Formular nicht verfügbar, eröffnen Sie ein öffentliches Issue mit dem Titel `Security contact request` **ohne jegliche Details**. Ein Maintainer vereinbart dann einen privaten Kanal mit Ihnen.
+
+Die folgenden Angaben sind Richtwerte eines ehrenamtlich gepflegten Projekts und keine vertragliche Zusage (`INV-SLA-10`): Eingangsbestätigung innerhalb von 48 Stunden, vorläufige Triage-Einschätzung innerhalb von 5 Werktagen, Behebung bestätigter Sicherheitslücken innerhalb von 30 Kalendertagen.
 
 ### Unterstützte Versionen
 
@@ -109,5 +107,5 @@ Wir bestätigen den Eingang von Meldungen innerhalb von 48 Stunden, liefern inne
 | 0.7.x | :white_check_mark: Ja | Aktiver Release-Zweig |
 | < 0.7.0 | :x: Nein | Veraltete Alpha-Versionen |
 
-- **Öffentlicher Issue Tracker (nur unkritische Fragen):** [GitHub Issues](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/issues)
+- **Öffentlicher Issue Tracker (nur unkritische Fragen und Kontaktanfragen ohne Details):** [GitHub Issues](https://github.com/ellmos-ai/ellmos-controlcenter-mcp/issues)
 

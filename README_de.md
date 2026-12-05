@@ -274,7 +274,7 @@ ControlCenter erzwingt 10 architektonische und betriebliche Invarianten, um Loca
 | `INV-PERM-07` | **Hierarchische Berechtigungs-Prüfung** | Wertet die nächstgelegene `LOCK.permissions.json` hierarchisch aus (`deny > ask > allow > default`). | Transparente Prüfung ohne Vergabe synthetischer Rechte oder Zustandsänderungen. |
 | `INV-GOV-08` | **Nur-Lese Host-Governance-Föderation** | Spiegelt ausstehende Entscheidungen, Richtlinien, Pläne und BYUM-Metadaten nur-lesend. | Strikte Skalar-Projektion; führt niemals Kandidaten aus und verändert keine Daten. |
 | `INV-SYNC-09` | **Cloud-Sync-Konfliktkopien-Härtung** | Schützt das Repository vor Multi-Host-Synchronisationskonflikten und Lock-Dateien. | Umfassende `.gitignore` für `*.sync-conflict-*`, `*-CONFLIT-*` und `LOCK.*`. |
-| `INV-SLA-10` | **48-Stunden-Reaktions- & 5-Tage-Triage-SLA** | Sicherheitsmeldungen erhalten verbindliche Eingangs- und Triage-Rückmeldungen. | Dokumentiert in `SECURITY.md` mit direkten Maintainer- und Dachorganisations-Kontakten. |
+| `INV-SLA-10` | **48-Stunden-Reaktions- & 5-Tage-Triage-SLA** | Sicherheitsmeldungen erhalten zeitnahe Eingangs- und Triage-Rückmeldungen. | Dokumentiert in `SECURITY.md` als Richtwerte samt Meldeweg. |
 
 <a id="sec-07"></a>
 <a id="status"></a>
@@ -825,7 +825,7 @@ Vollständige SPDX-Lizenztexte, Urheberrechtshinweise und Compliance-Bestätigun
 ControlCenter folgt einem strikten Sicherheitsmodell für Multi-Agenten-Systeme. Siehe [SECURITY.md](SECURITY.md) für alle Details:
 - **Zero-Egress & Local-First-Garantie:** Lokale Ausführung ohne Telemetrie.
 - **Fail-Closed Gateway-Policy:** Regelbasierte Absicherung und begrenzte Geheimnis-Bereinigung.
-- **48-Stunden-Reaktions-SLA:** Verbindliche Rückmeldezusage (`INV-SLA-10`) über `security@open-bricks.org` und `security@ellmos.ai`.
+- **48-Stunden-Reaktionsziel:** Richtwert für die Rückmeldung (`INV-SLA-10`); Meldeweg in [SECURITY.md](SECURITY.md).
 
 <a id="sec-17"></a>
 <a id="17-llmstxt-kontext"></a>
@@ -902,11 +902,11 @@ This project is an unpaid open-source donation under the MIT License. Liability 
 
 ### Sicherheits-Reaktions-SLA & Schwachstellenmeldung
 
-Gemäß der verbindlichen Sicherheitsrichtlinie in [SECURITY.md](SECURITY.md):
-- **Erstreaktions-SLA:** Verbindliche Rückmeldung innerhalb von **48 Stunden** (`INV-SLA-10`).
-- **Triage-Zusage:** Fachliche Bewertung innerhalb von **5 Werktagen**.
-- **Behebungs-SLA:** Koordinierte Sicherheitspatches innerhalb von **30 Kalendertagen**.
-- **Direkte Kontaktstellen:** `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, `lukas@open-bricks.org`.
+Gemäß [SECURITY.md](SECURITY.md) gelten folgende Richtwerte:
+- **Erstreaktion:** Rückmeldung innerhalb von **48 Stunden** (`INV-SLA-10`).
+- **Triage:** Fachliche Bewertung innerhalb von **5 Werktagen**.
+- **Behebung:** Koordinierte Sicherheitspatches innerhalb von **30 Kalendertagen**.
+- **Meldeweg:** GitHub Private Vulnerability Reporting, sofern aktiviert, sonst ein Issue `Security contact request` ohne Details (siehe [SECURITY.md](SECURITY.md)).
 
 ## Lizenz
 
