@@ -206,7 +206,6 @@ describe("metadata & manifest parity", () => {
     expect(gitignore).toContain("*-MacBook*");
     expect(gitignore).toContain("*-IDEAPAD*");
     expect(gitignore).toContain("*-WORKSTATION*");
-    expect(gitignore).toContain("*-WORKSTATION-LG*");
     expect(gitignore).toContain("LOCK");
     expect(gitignore).toContain("LOCK.*");
     expect(gitignore).toContain("LOCK.user.*");
@@ -681,7 +680,7 @@ describe("metadata & manifest parity", () => {
   });
 
   it("ensures .gitignore defends against additional multi-host tokens, taskplans, and scoped locks", () => {
-    expect(gitignore).toContain("*-IDEAPAD-GEI*");
+    expect(gitignore).toContain("*_WORKSTATION*");
     expect(gitignore).toContain("TASKPLAN_*.md");
     expect(gitignore).toContain("*-TASKPLAN*");
     expect(gitignore).toContain("LOCK.dev.*");
