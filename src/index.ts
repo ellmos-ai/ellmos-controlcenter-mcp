@@ -1408,7 +1408,7 @@ server.registerTool(
       type: z.enum(["all", "systems", "software"]).default("all")
         .describe("Restrict to systems, software, or both (default)."),
       host: z.string().optional()
-        .describe("Restrict to one host, by hostname or system name (e.g. 'ASUS-GEI' or 'laptop')."),
+        .describe("Restrict to one host, by hostname or system name (e.g. 'HOST-A' or 'laptop')."),
       limit: z.number().int().positive().max(500).default(100).describe("Maximum number of entries to return.")
     },
     annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false }

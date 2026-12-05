@@ -76,7 +76,7 @@ Every operation adheres strictly to the following 10 invariants:
 - **`INV-PERM-07` (Nearest Permission Register Introspection)**: Evaluates hierarchical permission declarations up directory trees.
 - **`INV-GOV-08` (Read-Only Host Governance Federation)**: Transparently mirrors host decisions and policies without mutating authority.
 - **`INV-SYNC-09` (Cloud-Sync Conflict Hardening)**: Protects against multi-host conflict files and lock artifacts.
-- **`INV-SLA-10` (Bilingual Security SLA)**: Binding 48-hour response confirmation and 30-day remediation SLA.
+- **`INV-SLA-10` (Bilingual Security SLA)**: Best-effort 48-hour response confirmation and 30-day remediation targets.
 
 ## Configuration & Usage
 

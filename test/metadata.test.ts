@@ -147,10 +147,9 @@ describe("metadata & manifest parity", () => {
     expect(securityMd).toContain("Gateway Safety Model & Eigendark Invariants");
     expect(securityMd).toContain("controlcenter_invoke");
     expect(securityMd).toContain("gateway-audit.jsonl");
-    expect(securityMd).toContain("security@open-bricks.org");
-    expect(securityMd).toContain("security@ellmos.ai");
-    expect(securityMd).toContain("support@lukasgeiger.com");
-    expect(securityMd).toContain("lukas@open-bricks.org");
+    // No mailbox may be promised as a reporting channel: none of the former addresses is deliverable.
+    expect(securityMd).not.toMatch(/mailto:|[\w.+-]+@[\w-]+\.[a-z]{2,}/i);
+    expect(securityMd).toContain("/security/advisories/new");
     expect(securityMd).toContain("https://github.com/ellmos-ai/ellmos-controlcenter-mcp/issues");
     expect(securityMd).toContain("https://github.com/ellmos-ai/ellmos-controlcenter-mcp/security/advisories");
   });
@@ -206,7 +205,6 @@ describe("metadata & manifest parity", () => {
     expect(gitignore).toContain("*-MacBook*");
     expect(gitignore).toContain("*-IDEAPAD*");
     expect(gitignore).toContain("*-WORKSTATION*");
-    expect(gitignore).toContain("*-WORKSTATION-LG*");
     expect(gitignore).toContain("LOCK");
     expect(gitignore).toContain("LOCK.*");
     expect(gitignore).toContain("LOCK.user.*");
@@ -655,8 +653,8 @@ describe("metadata & manifest parity", () => {
     expect(contributingMd).not.toMatch(/C:[/\\](?:Users|_Local_DEV)[/\\]/);
     expect(contributingMd).toContain("521 BGB");
     expect(contributingMd).toContain("Gefälligkeitsrecht");
-    expect(contributingMd).toContain("security@open-bricks.org");
-    expect(contributingMd).toContain("security@ellmos.ai");
+    expect(contributingMd).not.toMatch(/security@|lukas@/);
+    expect(contributingMd.split("Security contact request").length - 1).toBe(2);
   });
 
   it("ensures CI workflows auto-assign.yml and label-sync.yml are provisioned with least privilege and concurrency", () => {
@@ -681,7 +679,7 @@ describe("metadata & manifest parity", () => {
   });
 
   it("ensures .gitignore defends against additional multi-host tokens, taskplans, and scoped locks", () => {
-    expect(gitignore).toContain("*-IDEAPAD-GEI*");
+    expect(gitignore).toContain("*_WORKSTATION*");
     expect(gitignore).toContain("TASKPLAN_*.md");
     expect(gitignore).toContain("*-TASKPLAN*");
     expect(gitignore).toContain("LOCK.dev.*");
@@ -752,8 +750,10 @@ describe("metadata & manifest parity", () => {
   });
 
   it("ensures binding 30-day remediation SLA commitment (INV-SLA-10) in SECURITY.md and Level 1 SBOM", () => {
-    expect(securityMd).toContain("remediating confirmed vulnerabilities within 30 calendar days (`INV-SLA-10`)");
-    expect(securityMd).toContain("bestätigte Sicherheitslücken innerhalb von 30 Kalendertagen zu beheben (`INV-SLA-10`)");
+    expect(securityMd).toContain("remediation of confirmed vulnerabilities within 30 calendar days");
+    expect(securityMd).toContain("Behebung bestätigter Sicherheitslücken innerhalb von 30 Kalendertagen");
+    expect(securityMd).toContain("best-effort targets");
+    expect(securityMd).toContain("keine vertragliche Zusage");
 
     const thirdPartyMd = fs.readFileSync(path.join(root, "THIRD_PARTY_LICENSES.md"), "utf-8");
     expect(thirdPartyMd).toContain("Re-Audit (Security & Dependency Audit):");
@@ -951,8 +951,9 @@ describe("metadata & manifest parity", () => {
     expect(readmeDe).not.toContain("Abnahme: LG");
   });
 
-  it("ensures SECURITY.md clarifies email as primary reporting channel alongside GitHub advisories", () => {
-    expect(securityMd).toContain("via email (primary channel)");
-    expect(securityMd).toContain("per E-Mail (primärer Meldeweg)");
+  it("ensures SECURITY.md names private advisories first and a detail-free issue as fallback", () => {
+    expect(securityMd).toContain("**Preferred channel:**");
+    expect(securityMd).toContain("**Bevorzugter Weg:**");
+    expect(securityMd.split("Security contact request").length - 1).toBe(2);
   });
 });

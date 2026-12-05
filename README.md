@@ -273,7 +273,7 @@ ControlCenter enforces 10 architectural and runtime invariants to guarantee loca
 | `INV-PERM-07` | **Nearest Permission Register Introspection** | Evaluates nearest `LOCK.permissions.json` up directory trees (`deny > ask > allow > default`). | Hierarchical resolution without granting synthetic permissions or modifying state. |
 | `INV-GOV-08` | **Read-Only Host Governance Federation** | Mirrors pending decisions, policies, strategic plans, and BYUM metadata read-only. | Strict scalar projection; never adopts, executes, mutates, or silences items. |
 | `INV-SYNC-09` | **Cloud-Sync Conflict Hardening** | Protects repository against multi-host conflict copies and stray lock files. | Comprehensive `.gitignore` covering `*.sync-conflict-*`, `*-CONFLIT-*`, and `LOCK.*`. |
-| `INV-SLA-10` | **48-Hour Response & 5-Day Triage SLA** | Vulnerability reports receive prompt maintainer response and triage commitments. | Documented in `SECURITY.md` with direct maintainer and umbrella security contacts. |
+| `INV-SLA-10` | **48-Hour Response & 5-Day Triage SLA** | Vulnerability reports receive prompt maintainer response and triage commitments. | Documented in `SECURITY.md` as best-effort targets with the reporting channel. |
 
 <a id="sec-07"></a>
 <a id="status"></a>
@@ -816,7 +816,7 @@ Full SPDX license texts, copyright notices, and compliance attestations are docu
 ControlCenter adheres to a strict multi-agent security model. See [SECURITY.md](SECURITY.md) for full details on:
 - **Zero-Egress & Local-First Guarantees:** Local execution with no telemetry.
 - **Fail-Closed Gateway Policy:** Pattern-based enforcement and bounded secret scrubbing.
-- **48-Hour Response SLA:** Binding response commitment (`INV-SLA-10`) via `security@open-bricks.org` and `security@ellmos.ai`.
+- **48-Hour Response Target:** Best-effort response target (`INV-SLA-10`); reporting channel in [SECURITY.md](SECURITY.md).
 
 <a id="sec-17"></a>
 <a id="17-llmstxt-context"></a>
@@ -893,11 +893,11 @@ This project is an unpaid open-source donation under the MIT License. Liability 
 
 ### Security Response SLA & Vulnerability Reporting
 
-As codified in [SECURITY.md](SECURITY.md), we maintain a strict binding security policy:
-- **Initial Response SLA:** Guaranteed within **48 hours** (`INV-SLA-10`).
-- **Triage Commitment:** Vulnerability assessment completed within **5 business days**.
-- **Remediation SLA:** Coordinated security patches delivered within **30 calendar days**.
-- **Direct Contact Endpoints:** `security@open-bricks.org`, `security@ellmos.ai`, `support@lukasgeiger.com`, `lukas@open-bricks.org`.
+As codified in [SECURITY.md](SECURITY.md), we work towards these best-effort targets:
+- **Initial Response Target:** Within **48 hours** (`INV-SLA-10`).
+- **Triage Target:** Vulnerability assessment within **5 business days**.
+- **Remediation Target:** Coordinated security patches within **30 calendar days**.
+- **Reporting Channel:** GitHub Private Vulnerability Reporting when enabled, otherwise a detail-free `Security contact request` issue (see [SECURITY.md](SECURITY.md)).
 
 ## License
 

@@ -4,6 +4,8 @@
 
 ### Discoverability, Terminal Workflow SVG, Policy P-022 & Public Attribution Parity (Pfad B) (2026-11-26)
 
+- **Security Reporting Channel (review of #25):**
+  `SECURITY.md`, `CONTRIBUTING.md` and both READMEs no longer list mailboxes that cannot receive mail. Reports go through GitHub Private Vulnerability Reporting when enabled, otherwise through a detail-free `Security contact request` issue; the 48h/5d/30d values are worded as best-effort targets, not as a binding SLA.
 - **Terminal, Gateway & Governance Workflow SVG (`assets/terminal-workflow.svg`):**
   Added a dark-mode vector workflow preview illustrating npm installation, profile/bundle resolution, policy-gated `controlcenter_invoke` ephemeral dispatch with secret scrubbing and audit logging, and fail-closed host lock checks without host-local path leakage (embedded in Section 05 of `README.md` and `README_de.md` while preserving `assets/controlcenter-logo.jpg` and `assets/controlcenter-dashboard-preview.svg`).
 - **Policy P-022 Skill & Documentation Parity (`SKILL.md`, `README.md`, `README_de.md`, `llms.txt`):**
@@ -135,7 +137,7 @@
   - Codified the local development workflow (clone, build, test before a pull request), strict version freeze discipline, quality gates (`npm run build`, `npm test`, `git diff --check`, `git diff -G"version"`), statutory liability notice (§ 521 BGB Gefälligkeitsrecht), and private security contact channels.
   - Registered `CONTRIBUTING.md` in `package.json` `files` manifest.
 - **Multi-Host Lock & Sync Defense in `.gitignore`:**
-  - Hardened `.gitignore` against additional multi-host patterns (`*-IDEAPAD-GEI*`, `*-IDEAPAD-GEI.*`), Taskplan artifacts (`TASKPLAN_*.md`, `*-TASKPLAN*`), agent-specific scoped locks (`LOCK.dev.*`, `LOCK.antigravity.*`, `LOCK.bugsearch.*`), and Windows OS artifacts (`Desktop.ini`, `ehthumbs.db`).
+  - Hardened `.gitignore` against additional multi-host patterns for laptop sync-conflict copies, Taskplan artifacts (`TASKPLAN_*.md`, `*-TASKPLAN*`), agent-specific scoped locks (`LOCK.dev.*`, `LOCK.antigravity.*`, `LOCK.bugsearch.*`), and Windows OS artifacts (`Desktop.ini`, `ehthumbs.db`).
 - **Level 1 SBOM Re-Audit & Plain-Text Companion Alignment:**
   - Re-audited `THIRD_PARTY_LICENSES.md` as of Stand 2026-10-03 linking `CONTRIBUTING.md` and confirming 100% permissive open-source ratio (0% copyleft/AGPL exposure).
   - Updated `THIRD_PARTY_LICENSES.txt` as of Stand 2026-10-03 with cross-references to `CONTRIBUTING.md` and the 10 invariants.
@@ -191,7 +193,7 @@
   - Added `.github/workflows/welcome.yml` with `actions/first-interaction@v3`, `timeout-minutes: 5`, least-privilege permissions (`issues: write`, `pull-requests: write`), and concurrency group with `cancel-in-progress: true`.
   - Added `.github/workflows/stale.yml` with `actions/stale@v9`, daily schedule (`cron: '30 1 * * *'`), `timeout-minutes: 10`, least-privilege permissions (`issues: write`, `pull-requests: write`), and concurrency group with `cancel-in-progress: true`.
 - **Multi-Host Cloud-Sync & Canonical Lock Guardrails (`.gitignore`):**
-  - Hardened `.gitignore` with comprehensive multi-host conflict patterns (`*-ASUS*`, `*-LAPTOP*`, `*-Mac Studio*`, `*-MacBook*`, `*-IDEAPAD*`, `*-WORKSTATION-LG*`), canonical multi-agent locks (`LOCK`, `LOCK.*`, `LOCK*.txt`, `LOCK.user.*`, `LOCK.until.*`, `LOCK.condition.*`, `LOCK.permissions.json`, `.automation-lock`, `uv.lock`, with explicit `!package-lock.json` exemption), patch artifacts (`*.orig`, `*.rej`), and test caches (`.pytest_temp/`, `.pytest_tmp*/`, `.hypothesis/`).
+  - Hardened `.gitignore` with comprehensive multi-host conflict patterns (`*-ASUS*`, `*-LAPTOP*`, `*-Mac Studio*`, `*-MacBook*`, `*-IDEAPAD*`, `*-WORKSTATION*`), canonical multi-agent locks (`LOCK`, `LOCK.*`, `LOCK*.txt`, `LOCK.user.*`, `LOCK.until.*`, `LOCK.condition.*`, `LOCK.permissions.json`, `.automation-lock`, `uv.lock`, with explicit `!package-lock.json` exemption), patch artifacts (`*.orig`, `*.rej`), and test caches (`.pytest_temp/`, `.pytest_tmp*/`, `.hypothesis/`).
 - **Canonical Open-Source NOTICE Attribution File:**
   - Added canonical root `NOTICE` attribution file declaring copyright (c) 2026 Lukas Geiger, open-bricks and ellmos-ai ecosystems, licensed under MIT.
   - Included `NOTICE` in `package.json` `files` whitelist and cross-referenced in documentation and licensing metadata.
@@ -238,7 +240,7 @@
 
 ### Technical Hygiene, CI Matrix Timeout Hardening, .gitignore Hardening & Metadata Contract Parity (Pfad A) (2026-09-12)
 - **CI Workflow Timeout Hardening (`ci.yml`):** Added explicit `timeout-minutes: 15` runaway guardrail to the multi-OS (`ubuntu-latest`, `windows-latest`, `macos-latest`) and Node.js (`18.x`, `20.x`, `22.x`, `24.x`) test matrix job, preventing hanging runners.
-- **.gitignore Hardening:** Extended .gitignore with multi-host sync conflict patterns (`* (kopie)*`, `* (copy)*`, `*-WORKSTATION*`, `*-ASUS-GEI*`), canonical lock exclusions (`LOCK`, `LOCK.*`, `*.lock`, `LOCK*.txt`, `LOCK.permissions.json` with `!package-lock.json`), and build/cache directories (`.coverage.*`, `.nyc_output/`, `.turbo/`, `build/`, `*.orig`, `.tox/`, `.mypy_cache/`, `wheelhouse/`, `Thumbs.db`, `.DS_Store`).
+- **.gitignore Hardening:** Extended .gitignore with multi-host sync conflict patterns (`* (kopie)*`, `* (copy)*`, `*-WORKSTATION*`, `*-ASUS*`), canonical lock exclusions (`LOCK`, `LOCK.*`, `*.lock`, `LOCK*.txt`, `LOCK.permissions.json` with `!package-lock.json`), and build/cache directories (`.coverage.*`, `.nyc_output/`, `.turbo/`, `build/`, `*.orig`, `.tox/`, `.mypy_cache/`, `wheelhouse/`, `Thumbs.db`, `.DS_Store`).
 - **Manifest & Metadata Harmonization:** Synchronized version `0.7.3` across `package.json`, `server.json`, `glama.json`, `src/index.ts`, `llms.txt`, and documentation (`README.md`, `README_de.md`).
 - **Documentation & LLM Context Freshness:** Updated `llms.txt` with `Last-checked: 2026-09-12` and current verification baselines.
 - **Local Marketing Ledger (`MARKETING-LOG.txt`):** Synchronized current version to `0.7.3` and recorded Pfad A technical hygiene audit for 2026-09-12.

@@ -71,6 +71,6 @@ All 10 architectural and runtime governance invariants are confirmed:
 - INV-PERM-07: Nearest Permission Register Introspection (Recursively discovers and evaluates LOCK.permissions.json up directory trees)
 - INV-GOV-08: Read-Only Host Governance Federation (Read-only federation of pending decisions, policy registry, strategic plans, and resource inventory)
 - INV-SYNC-09: Cloud-Sync Conflict Hardening (.gitignore hardened against multi-host conflict copies, temporary files, and lock files)
-- INV-SLA-10: 48h / 5d / 30d Security SLA & Coordinated Disclosure (Binding 48h confirmation, 5-day triage, and 30-day remediation SLA via canonical security channels)
+- INV-SLA-10: 48h / 5d / 30d Security SLA & Coordinated Disclosure (Best-effort 48h confirmation, 5-day triage, and 30-day remediation SLA targets via the channel in SECURITY.md)
 
 Refer to `THIRD_PARTY_LICENSES.md` for full cross-reference matrix and component analyses.
