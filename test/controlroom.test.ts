@@ -384,7 +384,7 @@ async function inventoryFixture(): Promise<string> {
     `conn = sqlite3.connect(${JSON.stringify(dbPath)})`,
     "conn.execute('CREATE TABLE systems (id INTEGER PRIMARY KEY, name TEXT, hostname TEXT, os TEXT, role TEXT)')",
     "conn.execute('CREATE TABLE software (id INTEGER PRIMARY KEY, system_id INTEGER, name TEXT, version TEXT, purpose TEXT)')",
-    "conn.execute(\"INSERT INTO systems VALUES (1, 'laptop', 'ASUS-GEI', 'Windows 11', 'mobile')\")",
+    "conn.execute(\"INSERT INTO systems VALUES (1, 'laptop', 'HOST-B', 'Windows 11', 'mobile')\")",
     "conn.execute(\"INSERT INTO systems VALUES (2, 'mac-studio', 'mac-studio', 'macOS', 'server')\")",
     "conn.execute(\"INSERT INTO software VALUES (1, 1, 'Claude Code CLI', '2.1.62', 'agent')\")",
     "conn.commit()",
@@ -620,13 +620,13 @@ describe("controlroom rendering", () => {
 
   it("renders a resource list with type and host filters visible", () => {
     const text = formatResources({
-      verdict: "ok", type_filter: "systems", host_filter: "ASUS-GEI", match_count: 1, returned: 1,
-      resources: [{ resource_type: "systems", id: 1, name: "laptop", hostname: "ASUS-GEI", role: "mobile" }]
+      verdict: "ok", type_filter: "systems", host_filter: "HOST-B", match_count: 1, returned: 1,
+      resources: [{ resource_type: "systems", id: 1, name: "laptop", hostname: "HOST-B", role: "mobile" }]
     });
     expect(text).toContain("laptop");
-    expect(text).toContain("ASUS-GEI");
+    expect(text).toContain("HOST-B");
     expect(text).toContain("Type filter: systems");
-    expect(text).toContain("Host filter: ASUS-GEI");
+    expect(text).toContain("Host filter: HOST-B");
   });
 
   it("renders a single resource's full row, skipping empty fields", () => {
@@ -1302,7 +1302,7 @@ describe("controlroom against a real resource inventory", () => {
     expect(result.verdict).toBe("ok");
     const resource = result.resource as Record<string, unknown>;
     expect(resource.name).toBe("laptop");
-    expect(resource.hostname).toBe("ASUS-GEI");
+    expect(resource.hostname).toBe("HOST-B");
   });
 
   it("reports not_found for an id that does not exist", async () => {
